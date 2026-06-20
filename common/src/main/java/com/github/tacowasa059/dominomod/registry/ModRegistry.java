@@ -1,0 +1,59 @@
+package com.github.tacowasa059.dominomod.registry;
+
+import com.github.tacowasa059.dominomod.DominoColors;
+import com.github.tacowasa059.dominomod.block.DominoBlock;
+import com.github.tacowasa059.dominomod.block.DominoBlockItem;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+import java.util.function.Supplier;
+
+/**
+ * Central registration for every domino block, its item, the shared block entity type and the
+ * creative tab. Loader entry points build an {@link IRegistrationHelper} and pass it here, so the
+ * registration logic itself stays loader-independent.
+ */
+public final class ModRegistry {
+
+    public static final String ICON_ID = "red_domino";
+
+    private ModRegistry() {
+    }
+
+    public static void register(IRegistrationHelper helper) {
+        for (String id : DominoColors.IDS) {
+            Supplier<Block> block = helper.registerBlock(id, () -> new DominoBlock(dominoProperties()));
+            ModContent.BLOCKS.put(id, block);
+            ModContent.ITEMS.put(id, helper.registerItem(id, () -> new DominoBlockItem(block.get(), new Item.Properties())));
+        }
+
+        ModContent.DOMINO_BLOCK_ENTITY = helper.registerBlockEntity("domino",
+                () -> ModContent.BLOCKS.values().stream().map(Supplier::get).toArray(Block[]::new));
+
+        ModContent.TAB = helper.registerCreativeTab("domino_mod", () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+                .title(Component.translatable("itemGroup.dominomod"))
+                .icon(() -> new ItemStack(ModContent.ITEMS.get(ICON_ID).get()))
+                .displayItems((parameters, output) -> {
+                    for (String id : DominoColors.IDS) {
+                        output.accept(ModContent.ITEMS.get(id).get());
+                    }
+                })
+                .build());
+
+        helper.commit();
+    }
+
+    private static BlockBehaviour.Properties dominoProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GRAY)
+                .strength(1.0F)
+                .sound(SoundType.STONE)
+                .noOcclusion();
+    }
+}

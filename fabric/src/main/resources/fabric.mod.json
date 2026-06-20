@@ -1,0 +1,32 @@
+{
+    "schemaVersion": 1,
+    "id": "dominomod",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://github.com/TACOWASA059",
+        "sources": "https://github.com/TACOWASA059"
+    },
+    "license": "${license}",
+    "icon": "assets/dominomod/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "com.github.tacowasa059.dominomod.fabric.DominoModFabric"
+        ],
+        "client": [
+            "com.github.tacowasa059.dominomod.fabric.DominoModFabricClient"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.14",
+        "fabric": "*",
+        "minecraft": "${minecraft_version}",
+        "java": ">=17"
+    }
+}
+  
