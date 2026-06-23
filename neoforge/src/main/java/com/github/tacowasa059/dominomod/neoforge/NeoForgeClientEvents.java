@@ -5,13 +5,13 @@ import com.github.tacowasa059.dominomod.client.DominoPlacementPreview;
 import com.github.tacowasa059.dominomod.client.DominoTargeting;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** Client-only NeoForge game-bus events (mirrors the Forge module). */
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class NeoForgeClientEvents {
 
     private NeoForgeClientEvents() {

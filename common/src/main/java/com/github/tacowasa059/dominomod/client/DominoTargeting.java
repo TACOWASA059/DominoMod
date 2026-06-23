@@ -45,7 +45,7 @@ public final class DominoTargeting {
         }
         Vec3 eye = mc.player.getEyePosition(partialTick);
         Vec3 look = mc.player.getViewVector(partialTick).normalize();
-        double maxReach = mc.gameMode.getPickRange();
+        double maxReach = mc.player.blockInteractionRange();
         Vec3 end = eye.add(look.scale(maxReach));
 
         // Disregard vanilla's own result when it already points at a domino - our oriented box is

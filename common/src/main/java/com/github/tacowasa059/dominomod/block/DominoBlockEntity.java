@@ -2,6 +2,7 @@ package com.github.tacowasa059.dominomod.block;
 
 import com.github.tacowasa059.dominomod.registry.ModContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -68,23 +69,23 @@ public class DominoBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putLong(KEY_FALL_START, fallStartTime);
         tag.putBoolean(KEY_RESTS, restsOnNeighbor);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         this.fallStartTime = tag.contains(KEY_FALL_START) ? tag.getLong(KEY_FALL_START) : Long.MIN_VALUE;
         this.restsOnNeighbor = tag.getBoolean(KEY_RESTS);
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        saveAdditional(tag);
+        saveAdditional(tag, registries);
         return tag;
     }
 
