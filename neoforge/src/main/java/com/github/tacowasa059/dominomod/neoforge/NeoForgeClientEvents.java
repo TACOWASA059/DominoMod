@@ -20,10 +20,10 @@ public final class NeoForgeClientEvents {
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
-            DominoTargeting.overridePick(event.getPartialTick());
+            DominoTargeting.overridePick(event.getPartialTick().getGameTimeDeltaPartialTick(false));
         } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             DominoPlacementPreview.render(event.getPoseStack(), event.getCamera().getPosition());
-            DominoTargeting.renderOutline(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
+            DominoTargeting.renderOutline(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
         }
     }
 

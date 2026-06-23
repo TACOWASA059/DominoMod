@@ -23,7 +23,8 @@ public class DominoModFabricClient implements ClientModInitializer {
         WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
             if (context.matrixStack() != null && context.camera() != null) {
                 DominoPlacementPreview.render(context.matrixStack(), context.camera().getPosition());
-                DominoTargeting.renderOutline(context.matrixStack(), context.camera().getPosition(), context.tickDelta());
+                DominoTargeting.renderOutline(context.matrixStack(), context.camera().getPosition(),
+                        context.tickCounter().getGameTimeDeltaPartialTick(false));
             }
         });
     }
