@@ -4,6 +4,7 @@ import com.github.tacowasa059.dominomod.Constants;
 import com.github.tacowasa059.dominomod.client.DominoPlacementPreview;
 import com.github.tacowasa059.dominomod.client.DominoTargeting;
 import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Quaternionf;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
@@ -24,9 +25,11 @@ public final class ForgeClientEvents {
             // Runs after the vanilla pick (frame start), before the block outline is drawn.
             DominoTargeting.overridePick(event.getPartialTick());
         } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-            // Forge 1.20.6 exposes the modelview as a Matrix4f; rebuild a PoseStack from it.
+            // Forge 1.20.6 exposes the modelview as a Matrix4f. Apply it as the camera rotation via a
+            // quaternion so BOTH the pose and the normal matrix are set (mulPose(Matrix4f) leaves the
+            // normal matrix identity, which warps the RenderType.lines wireframe).
             PoseStack poseStack = new PoseStack();
-            poseStack.mulPose(event.getPoseStack());
+            poseStack.mulPose(event.getPoseStack().getNormalizedRotation(new Quaternionf()));
             DominoPlacementPreview.render(poseStack, event.getCamera().getPosition());
             DominoTargeting.renderOutline(poseStack, event.getCamera().getPosition(), event.getPartialTick());
         }
