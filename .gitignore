@@ -25,3 +25,6 @@ run
 # run dirs / data / logs
 run-data
 *.log
+
+# collected build outputs (per-version jars), not tracked
+jars
