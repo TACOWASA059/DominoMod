@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -21,15 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * tilts from upright to either resting against the next domino or lying flat on the ground.
  */
 public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity> {
-
-    /** How long (ticks) the topple animation takes. */
-    private static final float FALL_DURATION_TICKS = 4.0F;
-    /** Lean from vertical when the domino comes to rest against the next domino. */
-    private static final float REST_ANGLE = 74.0F;
-    /** Lean from vertical when nothing is ahead and the domino falls flat. */
-    private static final float FLAT_ANGLE = 90.0F;
-    /** Model-local Z of the front (north) bottom edge the domino pivots on. */
-    private static final float HINGE_Z = 6.0F / 16.0F;
 
     private final BlockRenderDispatcher blockRenderer;
 
@@ -46,7 +36,7 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity> {
 
         // +180 so model-local north (the lean direction) maps to the stored fall direction in world.
         float yaw = 180.0F - state.getValue(DominoBlock.ROTATION) * 22.5F;
-        float lean = leanAngle(domino, state, partialTick);
+        float lean = DominoGeometry.leanDegrees(state, domino, partialTick);
 
         BakedModel model = blockRenderer.getBlockModel(state);
         VertexConsumer buffer = buffers.getBuffer(RenderType.solid());
@@ -56,7 +46,7 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity> {
         pose.translate(0.5, 0.0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         // Tilt about the front bottom edge so it topples forward (towards model-local north / -Z).
-        float hinge = HINGE_Z - 0.5F;
+        float hinge = DominoGeometry.HINGE_Z - 0.5F;
         pose.translate(0.0, 0.0, hinge);
         pose.mulPose(Axis.XN.rotationDegrees(lean));
         pose.translate(0.0, 0.0, -hinge);
@@ -64,25 +54,5 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity> {
 
         blockRenderer.getModelRenderer().renderModel(pose.last(), buffer, state, model, 1.0F, 1.0F, 1.0F, light, overlay);
         pose.popPose();
-    }
-
-    private static float leanAngle(DominoBlockEntity domino, BlockState state, float partialTick) {
-        if (!state.getValue(DominoBlock.FALLEN)) {
-            return 0.0F;
-        }
-        float target = domino.restsOnNeighbor() ? REST_ANGLE : FLAT_ANGLE;
-        float progress = 1.0F;
-        if (domino.isFalling() && domino.getLevel() != null) {
-            long now = domino.getLevel().getGameTime();
-            float t = (now - domino.getFallStartTime() + partialTick) / FALL_DURATION_TICKS;
-            progress = easeOut(Mth.clamp(t, 0.0F, 1.0F));
-        }
-        return progress * target;
-    }
-
-    /** Decelerating ease so the domino settles instead of snapping. */
-    private static float easeOut(float t) {
-        float inv = 1.0F - t;
-        return 1.0F - inv * inv;
     }
 }

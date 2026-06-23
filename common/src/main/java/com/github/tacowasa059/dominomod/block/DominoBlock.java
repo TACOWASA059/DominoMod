@@ -30,7 +30,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -118,15 +117,6 @@ public class DominoBlock extends Block implements EntityBlock {
         double hintX = (pos.getX() + 0.5) - entity.getX();
         double hintZ = (pos.getZ() + 0.5) - entity.getZ();
         toppleFrom(level, pos, state, hintX, hintZ);
-    }
-
-    @Override
-    public void attack(BlockState state, Level level, BlockPos pos, Player player) {
-        // Left-click knocks a standing domino over in the direction the player is looking.
-        if (!level.isClientSide && !state.getValue(FALLEN)) {
-            Vec3 look = player.getLookAngle();
-            toppleFrom(level, pos, state, look.x, look.z);
-        }
     }
 
     @Override
