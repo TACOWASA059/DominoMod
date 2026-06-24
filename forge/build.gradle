@@ -3,7 +3,12 @@ plugins {
     id 'net.neoforged.moddev.legacyforge'
 }
 
-// This mod uses no mixins, so the mixin annotation processor / refmap wiring is intentionally omitted.
+// Forge runs on SRG-mapped Minecraft, so the mixin needs a named->SRG refmap. ModDevGradle
+// legacyforge generates it from the registered config (paired with the mixin annotation processor).
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.forge.mixins.json"
+}
 
 legacyForge {
     version = "${minecraft_version}-${forge_version}"
@@ -42,8 +47,12 @@ sourceSets.main.resources.srcDir 'src/generated/resources'
 
 dependencies {
     compileOnly project(":common")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 jar {
     finalizedBy('reobfJar')
+    manifest {
+        attributes(["MixinConfigs": "${mod_id}.forge.mixins.json"])
+    }
 }
