@@ -68,6 +68,14 @@ dependencies {
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
 }
 
+// Forge 1.20.6+ runs on official (Mojang) mappings, so the mixin needs no refmap - just declare the
+// config in the jar manifest.
+jar {
+    manifest {
+        attributes(["MixinConfigs": "${mod_id}.forge.mixins.json"])
+    }
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
