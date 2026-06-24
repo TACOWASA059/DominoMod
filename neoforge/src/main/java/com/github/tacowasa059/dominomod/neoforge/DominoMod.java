@@ -13,7 +13,7 @@ public class DominoMod {
     public DominoMod(IEventBus modBus) {
         ModRegistry.register(new NeoForgeRegistrationHelper(modBus));
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
         }
     }

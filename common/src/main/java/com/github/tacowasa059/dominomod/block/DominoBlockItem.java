@@ -6,9 +6,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 /** Block item for dominoes that shows the controls in its tooltip. */
 public class DominoBlockItem extends BlockItem {
@@ -18,10 +19,11 @@ public class DominoBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.dominomod.domino.tooltip.left").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.dominomod.domino.tooltip.right").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.dominomod.domino.tooltip.walk").withStyle(ChatFormatting.DARK_GRAY));
-        super.appendHoverText(stack, context, tooltip, flag);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display,
+            Consumer<Component> adder, TooltipFlag flag) {
+        adder.accept(Component.translatable("item.dominomod.domino.tooltip.left").withStyle(ChatFormatting.GRAY));
+        adder.accept(Component.translatable("item.dominomod.domino.tooltip.right").withStyle(ChatFormatting.GRAY));
+        adder.accept(Component.translatable("item.dominomod.domino.tooltip.walk").withStyle(ChatFormatting.DARK_GRAY));
+        super.appendHoverText(stack, context, display, adder, flag);
     }
 }

@@ -7,8 +7,9 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 
 /**
  * While the player is holding a domino and aiming at a surface, draws a wireframe box at the exact
@@ -65,7 +67,8 @@ public final class DominoPlacementPreview {
         float yaw = 180.0F - state.getValue(DominoBlock.ROTATION) * 22.5F;
 
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        VertexConsumer lines = buffers.getBuffer(RenderTypes.lines());
+        float lineWidth = mc.getWindow().getAppropriateLineWidth();
 
         pose.pushPose();
         pose.translate(pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z);
@@ -73,10 +76,11 @@ public final class DominoPlacementPreview {
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         pose.translate(-0.5, 0.0, -0.5);
         // The standing domino silhouette (same box the model uses).
-        ShapeRenderer.renderLineBox(pose, lines, 2.0 / 16.0, 0.0, 6.0 / 16.0, 14.0 / 16.0, 24.0 / 16.0, 10.0 / 16.0,
-                0.25F, 1.0F, 0.55F, 0.9F);
+        ShapeRenderer.renderShape(pose, lines,
+                Shapes.box(2.0 / 16.0, 0.0, 6.0 / 16.0, 14.0 / 16.0, 24.0 / 16.0, 10.0 / 16.0),
+                0.0, 0.0, 0.0, ARGB.colorFromFloat(0.9F, 0.25F, 1.0F, 0.55F), lineWidth);
         pose.popPose();
 
-        buffers.endBatch(RenderType.lines());
+        buffers.endBatch(RenderTypes.lines());
     }
 }

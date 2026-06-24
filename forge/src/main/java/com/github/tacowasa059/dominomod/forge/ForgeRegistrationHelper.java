@@ -8,14 +8,14 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Set;
 import java.util.function.Supplier;
 
-/** Forge registration backed by {@link DeferredRegister}s that are committed to the mod event bus. */
+/** Forge registration backed by {@link DeferredRegister}s that are committed to the mod bus group. */
 public class ForgeRegistrationHelper implements IRegistrationHelper {
 
     private final DeferredRegister<Block> blocks = DeferredRegister.create(ForgeRegistries.BLOCKS, Constants.MOD_ID);
@@ -23,9 +23,9 @@ public class ForgeRegistrationHelper implements IRegistrationHelper {
     private final DeferredRegister<BlockEntityType<?>> blockEntities = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Constants.MOD_ID);
     private final DeferredRegister<CreativeModeTab> tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
 
-    private final IEventBus modBus;
+    private final BusGroup modBus;
 
-    public ForgeRegistrationHelper(IEventBus modBus) {
+    public ForgeRegistrationHelper(BusGroup modBus) {
         this.modBus = modBus;
     }
 
@@ -52,6 +52,7 @@ public class ForgeRegistrationHelper implements IRegistrationHelper {
 
     @Override
     public void commit() {
+        // 1.21.9+/EventBus 7: DeferredRegister.register now takes the mod BusGroup, not an IEventBus.
         blocks.register(modBus);
         items.register(modBus);
         blockEntities.register(modBus);

@@ -6,8 +6,8 @@ import com.github.tacowasa059.dominomod.block.DominoBlock;
 import com.github.tacowasa059.dominomod.block.DominoBlockItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,8 +57,8 @@ public final class ModRegistry {
         helper.commit();
     }
 
-    private static ResourceLocation idOf(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, name);
+    private static Identifier idOf(String name) {
+        return Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
     }
 
     private static BlockBehaviour.Properties dominoProperties() {

@@ -10,6 +10,8 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Stores the data the renderer needs to animate a toppling domino: the game time at which the
@@ -62,31 +64,29 @@ public class DominoBlockEntity extends BlockEntity {
 
     private void markUpdated() {
         setChanged();
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             BlockState state = getBlockState();
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putLong(KEY_FALL_START, fallStartTime);
-        tag.putBoolean(KEY_RESTS, restsOnNeighbor);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putLong(KEY_FALL_START, fallStartTime);
+        output.putBoolean(KEY_RESTS, restsOnNeighbor);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.fallStartTime = tag.contains(KEY_FALL_START) ? tag.getLong(KEY_FALL_START) : Long.MIN_VALUE;
-        this.restsOnNeighbor = tag.getBoolean(KEY_RESTS);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.fallStartTime = input.getLongOr(KEY_FALL_START, Long.MIN_VALUE);
+        this.restsOnNeighbor = input.getBooleanOr(KEY_RESTS, false);
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, registries);
-        return tag;
+        return saveCustomOnly(registries);
     }
 
     @Override

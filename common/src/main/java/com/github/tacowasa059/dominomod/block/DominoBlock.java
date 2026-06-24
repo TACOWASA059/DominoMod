@@ -9,6 +9,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -101,8 +102,9 @@ public class DominoBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide || state.getValue(FALLEN)) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+            InsideBlockEffectApplier applier, boolean flag) {
+        if (level.isClientSide() || state.getValue(FALLEN)) {
             return;
         }
         if (!(entity instanceof LivingEntity)) {
@@ -127,7 +129,7 @@ public class DominoBlock extends Block implements EntityBlock {
         if (isLeanedOn(level, pos)) {
             return InteractionResult.CONSUME;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(FALLEN, false), Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof DominoBlockEntity domino) {
                 domino.reset();

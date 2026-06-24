@@ -8,14 +8,16 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 
 /**
  * Makes clicks land on the domino the crosshair is visually over, not the block cell its base sits
@@ -113,7 +115,8 @@ public final class DominoTargeting {
         float lean = DominoGeometry.leanDegrees(state, domino, partialTick);
 
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        VertexConsumer lines = buffers.getBuffer(RenderTypes.lines());
+        float lineWidth = mc.getWindow().getAppropriateLineWidth();
 
         pose.pushPose();
         pose.translate(active.getX() - cameraPos.x, active.getY() - cameraPos.y, active.getZ() - cameraPos.z);
@@ -128,12 +131,12 @@ public final class DominoTargeting {
         // Bright, slightly inflated box so the highlight reads clearly against any domino colour
         // and sits just outside the model instead of z-fighting its edges.
         double e = 0.02;
-        ShapeRenderer.renderLineBox(pose, lines,
-                2.0 / 16.0 - e, 0.0 - e, 6.0 / 16.0 - e,
-                14.0 / 16.0 + e, 24.0 / 16.0 + e, 10.0 / 16.0 + e,
-                1.0F, 0.85F, 0.05F, 0.95F);
+        ShapeRenderer.renderShape(pose, lines,
+                Shapes.box(2.0 / 16.0 - e, 0.0 - e, 6.0 / 16.0 - e,
+                        14.0 / 16.0 + e, 24.0 / 16.0 + e, 10.0 / 16.0 + e),
+                0.0, 0.0, 0.0, ARGB.colorFromFloat(0.95F, 1.0F, 0.85F, 0.05F), lineWidth);
         pose.popPose();
 
-        buffers.endBatch(RenderType.lines());
+        buffers.endBatch(RenderTypes.lines());
     }
 }

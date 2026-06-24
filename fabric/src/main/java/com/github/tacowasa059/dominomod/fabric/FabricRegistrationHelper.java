@@ -5,7 +5,7 @@ import com.github.tacowasa059.dominomod.block.DominoBlockEntity;
 import com.github.tacowasa059.dominomod.registry.IRegistrationHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -47,7 +47,7 @@ public class FabricRegistrationHelper implements IRegistrationHelper {
         // Nothing to do: Fabric registers eagerly.
     }
 
-    private static ResourceLocation id(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, name);
+    private static Identifier id(String name) {
+        return Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
     }
 }
