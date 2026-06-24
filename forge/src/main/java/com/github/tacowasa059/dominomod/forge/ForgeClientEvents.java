@@ -4,6 +4,7 @@ import com.github.tacowasa059.dominomod.Constants;
 import com.github.tacowasa059.dominomod.client.DominoPlacementPreview;
 import com.github.tacowasa059.dominomod.client.DominoTargeting;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Camera;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
@@ -24,11 +25,16 @@ public final class ForgeClientEvents {
             // Runs after the vanilla pick (frame start), before the block outline is drawn.
             DominoTargeting.overridePick(event.getPartialTick());
         } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-            // Forge 1.21 exposes the modelview as a Matrix4f; rebuild a PoseStack from it.
+            // Pass a FRESH identity PoseStack - the camera rotation is already on the
+            // RenderSystem model-view stack (vanilla LevelRenderer pushes it before rendering
+            // sections), so renderOutline only needs to add its (blockPos - cameraPos) offset.
+            // Forge's event.getPoseStack() returns that camera matrix as a Matrix4f; folding it
+            // into the pose here would apply the camera rotation twice and misplace the wireframe.
+            // Fabric's matrixStack() and NeoForge's getPoseStack() are both identity for this reason.
+            Camera camera = event.getCamera();
             PoseStack poseStack = new PoseStack();
-            poseStack.mulPose(event.getPoseStack());
-            DominoPlacementPreview.render(poseStack, event.getCamera().getPosition());
-            DominoTargeting.renderOutline(poseStack, event.getCamera().getPosition(), event.getPartialTick());
+            DominoPlacementPreview.render(poseStack, camera.getPosition());
+            DominoTargeting.renderOutline(poseStack, camera.getPosition(), event.getPartialTick());
         }
     }
 
