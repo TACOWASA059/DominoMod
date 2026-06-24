@@ -12,6 +12,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.Set;
 import java.util.function.Supplier;
 
 /** Forge registration backed by {@link DeferredRegister}s that are committed to the mod event bus. */
@@ -41,7 +42,7 @@ public class ForgeRegistrationHelper implements IRegistrationHelper {
     @Override
     public Supplier<BlockEntityType<DominoBlockEntity>> registerBlockEntity(String name, Supplier<Block[]> blocks) {
         return blockEntities.register(name,
-                () -> BlockEntityType.Builder.of(DominoBlockEntity::new, blocks.get()).build(null));
+                () -> new BlockEntityType<>(DominoBlockEntity::new, Set.of(blocks.get())));
     }
 
     @Override

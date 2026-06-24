@@ -14,7 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -77,7 +78,7 @@ public class DominoBlock extends Block implements EntityBlock {
     public RenderShape getRenderShape(BlockState state) {
         // The block model is never drawn by the chunk mesh; DominoRenderer draws it every frame so
         // it can apply an arbitrary yaw + lean that the JSON model system cannot express.
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.INVISIBLE;
     }
 
     @Override
@@ -133,7 +134,7 @@ public class DominoBlock extends Block implements EntityBlock {
             }
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7F, 1.2F);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /**
@@ -173,10 +174,11 @@ public class DominoBlock extends Block implements EntityBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess,
+            BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         // Re-check support whenever a neighbour (notably the block below) changes.
-        level.scheduleTick(pos, this, FALL_DELAY);
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        scheduledTickAccess.scheduleTick(pos, this, FALL_DELAY);
+        return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
     /**
@@ -189,7 +191,7 @@ public class DominoBlock extends Block implements EntityBlock {
      */
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.getBlockState(pos.below()).isAir() && pos.getY() > level.getMinBuildHeight()) {
+        if (level.getBlockState(pos.below()).isAir() && pos.getY() > level.getMinY()) {
             fallDown(level, pos, state);
             return;
         }
@@ -250,7 +252,7 @@ public class DominoBlock extends Block implements EntityBlock {
         if (level.getBlockEntity(below) instanceof DominoBlockEntity domino) {
             domino.restore(fallStart, rests);
         }
-        if (level.getBlockState(below.below()).isAir() && below.getY() > level.getMinBuildHeight()) {
+        if (level.getBlockState(below.below()).isAir() && below.getY() > level.getMinY()) {
             level.scheduleTick(below, this, 1);
         } else {
             // Landed on something solid.

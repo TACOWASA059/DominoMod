@@ -160,7 +160,7 @@ public final class DominoGeometry {
                 }
             }
             Vec3 n = axes[bi].scale(sign);
-            return Direction.getNearest(n.x, n.y, n.z);
+            return Direction.getApproximateNearest(n.x, n.y, n.z);
         }
     }
 }

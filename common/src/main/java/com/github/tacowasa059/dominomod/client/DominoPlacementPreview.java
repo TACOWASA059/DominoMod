@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
@@ -73,7 +73,7 @@ public final class DominoPlacementPreview {
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         pose.translate(-0.5, 0.0, -0.5);
         // The standing domino silhouette (same box the model uses).
-        LevelRenderer.renderLineBox(pose, lines, 2.0 / 16.0, 0.0, 6.0 / 16.0, 14.0 / 16.0, 24.0 / 16.0, 10.0 / 16.0,
+        ShapeRenderer.renderLineBox(pose, lines, 2.0 / 16.0, 0.0, 6.0 / 16.0, 14.0 / 16.0, 24.0 / 16.0, 10.0 / 16.0,
                 0.25F, 1.0F, 0.55F, 0.9F);
         pose.popPose();
 

@@ -3,12 +3,9 @@ package com.github.tacowasa059.dominomod.forge;
 import com.github.tacowasa059.dominomod.Constants;
 import com.github.tacowasa059.dominomod.client.DominoPlacementPreview;
 import com.github.tacowasa059.dominomod.client.DominoTargeting;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Camera;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderHighlightEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -20,27 +17,21 @@ public final class ForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
-            // Runs after the vanilla pick (frame start), before the block outline is drawn.
-            DominoTargeting.overridePick(event.getPartialTick());
-        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-            // Pass a FRESH identity PoseStack - the camera rotation is already on the
-            // RenderSystem model-view stack (vanilla LevelRenderer pushes it before rendering
-            // sections), so renderOutline only needs to add its (blockPos - cameraPos) offset.
-            // Forge's event.getPoseStack() returns that camera matrix as a Matrix4f; folding it
-            // into the pose here would apply the camera rotation twice and misplace the wireframe.
-            // Fabric's matrixStack() and NeoForge's getPoseStack() are both identity for this reason.
-            Camera camera = event.getCamera();
-            PoseStack poseStack = new PoseStack();
-            DominoPlacementPreview.render(poseStack, camera.getPosition());
-            DominoTargeting.renderOutline(poseStack, camera.getPosition(), event.getPartialTick());
-        }
-    }
-
-    @SubscribeEvent
     public static void onHighlightBlock(RenderHighlightEvent.Block event) {
-        // We draw our own oriented outline, so suppress the axis-aligned vanilla box.
+        // Forge 1.21.4 removed RenderLevelStageEvent, so the per-frame pick override and our custom
+        // outline both live on the block-highlight event. It fires during world rendering whenever the
+        // crosshair is on a block - i.e. exactly when a domino can be targeted or placed.
+
+        // Re-point Minecraft.hitResult at the domino body the crosshair is visually over before drawing.
+        DominoTargeting.overridePick(event.getPartialTick());
+
+        // event.getPoseStack() is vanilla's block-outline pose: the camera rotation is already on the
+        // RenderSystem model-view stack, so it expects only a (blockPos - cameraPos) offset on top -
+        // which is exactly what renderOutline / the placement preview add. (No camera rebuild needed.)
+        DominoPlacementPreview.render(event.getPoseStack(), event.getCamera().getPosition());
+        DominoTargeting.renderOutline(event.getPoseStack(), event.getCamera().getPosition(), event.getPartialTick());
+
+        // We drew our own oriented outline, so suppress the axis-aligned vanilla box.
         if (DominoTargeting.active()) {
             event.setCanceled(true);
         }

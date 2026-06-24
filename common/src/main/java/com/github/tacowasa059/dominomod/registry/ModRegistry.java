@@ -1,9 +1,13 @@
 package com.github.tacowasa059.dominomod.registry;
 
+import com.github.tacowasa059.dominomod.Constants;
 import com.github.tacowasa059.dominomod.DominoColors;
 import com.github.tacowasa059.dominomod.block.DominoBlock;
 import com.github.tacowasa059.dominomod.block.DominoBlockItem;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,9 +32,13 @@ public final class ModRegistry {
 
     public static void register(IRegistrationHelper helper) {
         for (String id : DominoColors.IDS) {
-            Supplier<Block> block = helper.registerBlock(id, () -> new DominoBlock(dominoProperties()));
+            // 1.21.2+ requires the registry id to be baked into the Properties before construction.
+            ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, idOf(id));
+            ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, idOf(id));
+            Supplier<Block> block = helper.registerBlock(id, () -> new DominoBlock(dominoProperties().setId(blockKey)));
             ModContent.BLOCKS.put(id, block);
-            ModContent.ITEMS.put(id, helper.registerItem(id, () -> new DominoBlockItem(block.get(), new Item.Properties())));
+            ModContent.ITEMS.put(id, helper.registerItem(id,
+                    () -> new DominoBlockItem(block.get(), new Item.Properties().setId(itemKey))));
         }
 
         ModContent.DOMINO_BLOCK_ENTITY = helper.registerBlockEntity("domino",
@@ -47,6 +55,10 @@ public final class ModRegistry {
                 .build());
 
         helper.commit();
+    }
+
+    private static ResourceLocation idOf(String name) {
+        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, name);
     }
 
     private static BlockBehaviour.Properties dominoProperties() {

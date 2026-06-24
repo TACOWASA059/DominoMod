@@ -10,6 +10,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 
 import java.util.function.Supplier;
 
@@ -31,7 +32,7 @@ public class FabricRegistrationHelper implements IRegistrationHelper {
     @Override
     public Supplier<BlockEntityType<DominoBlockEntity>> registerBlockEntity(String name, Supplier<Block[]> blocks) {
         BlockEntityType<DominoBlockEntity> value = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name),
-                BlockEntityType.Builder.of(DominoBlockEntity::new, blocks.get()).build(null));
+                FabricBlockEntityTypeBuilder.create(DominoBlockEntity::new, blocks.get()).build());
         return () -> value;
     }
 

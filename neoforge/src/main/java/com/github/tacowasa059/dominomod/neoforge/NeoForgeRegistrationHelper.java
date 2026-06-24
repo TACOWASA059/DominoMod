@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Set;
 import java.util.function.Supplier;
 
 /** NeoForge registration backed by {@link DeferredRegister}s committed to the mod event bus. */
@@ -40,7 +41,7 @@ public class NeoForgeRegistrationHelper implements IRegistrationHelper {
     @Override
     public Supplier<BlockEntityType<DominoBlockEntity>> registerBlockEntity(String name, Supplier<Block[]> blocks) {
         return blockEntities.register(name,
-                () -> BlockEntityType.Builder.of(DominoBlockEntity::new, blocks.get()).build(null));
+                () -> new BlockEntityType<>(DominoBlockEntity::new, Set.of(blocks.get())));
     }
 
     @Override

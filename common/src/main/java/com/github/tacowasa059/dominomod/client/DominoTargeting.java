@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
@@ -128,7 +128,7 @@ public final class DominoTargeting {
         // Bright, slightly inflated box so the highlight reads clearly against any domino colour
         // and sits just outside the model instead of z-fighting its edges.
         double e = 0.02;
-        LevelRenderer.renderLineBox(pose, lines,
+        ShapeRenderer.renderLineBox(pose, lines,
                 2.0 / 16.0 - e, 0.0 - e, 6.0 / 16.0 - e,
                 14.0 / 16.0 + e, 24.0 / 16.0 + e, 10.0 / 16.0 + e,
                 1.0F, 0.85F, 0.05F, 0.95F);
