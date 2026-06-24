@@ -37,8 +37,11 @@ public final class ModRegistry {
             ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, idOf(id));
             Supplier<Block> block = helper.registerBlock(id, () -> new DominoBlock(dominoProperties().setId(blockKey)));
             ModContent.BLOCKS.put(id, block);
+            // 1.21.2+ items default to an "item.<ns>.<path>" translation key; useBlockDescriptionPrefix()
+            // makes the BlockItem use the block's "block.<ns>.<path>" key, which is what the lang file has.
             ModContent.ITEMS.put(id, helper.registerItem(id,
-                    () -> new DominoBlockItem(block.get(), new Item.Properties().setId(itemKey))));
+                    () -> new DominoBlockItem(block.get(),
+                            new Item.Properties().useBlockDescriptionPrefix().setId(itemKey))));
         }
 
         ModContent.DOMINO_BLOCK_ENTITY = helper.registerBlockEntity("domino",
