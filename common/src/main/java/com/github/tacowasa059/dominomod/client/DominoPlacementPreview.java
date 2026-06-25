@@ -2,11 +2,9 @@ package com.github.tacowasa059.dominomod.client;
 
 import com.github.tacowasa059.dominomod.block.DominoBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShapeRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
@@ -32,9 +30,9 @@ public final class DominoPlacementPreview {
     private DominoPlacementPreview() {
     }
 
-    public static void render(PoseStack pose, Vec3 cameraPos) {
+    public static void render(PoseStack pose, SubmitNodeCollector collector, Vec3 cameraPos) {
         Minecraft mc = Minecraft.getInstance();
-        if (pose == null || cameraPos == null || mc.player == null || mc.level == null) {
+        if (pose == null || collector == null || cameraPos == null || mc.player == null || mc.level == null) {
             return;
         }
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
@@ -66,8 +64,6 @@ public final class DominoPlacementPreview {
         BlockPos pos = context.getClickedPos();
         float yaw = 180.0F - state.getValue(DominoBlock.ROTATION) * 22.5F;
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = buffers.getBuffer(RenderTypes.lines());
         float lineWidth = mc.getWindow().getAppropriateLineWidth();
 
         pose.pushPose();
@@ -76,11 +72,9 @@ public final class DominoPlacementPreview {
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         pose.translate(-0.5, 0.0, -0.5);
         // The standing domino silhouette (same box the model uses).
-        ShapeRenderer.renderShape(pose, lines,
+        collector.submitShapeOutline(pose,
                 Shapes.box(2.0 / 16.0, 0.0, 6.0 / 16.0, 14.0 / 16.0, 24.0 / 16.0, 10.0 / 16.0),
-                0.0, 0.0, 0.0, ARGB.colorFromFloat(0.9F, 0.25F, 1.0F, 0.55F), lineWidth);
+                RenderTypes.lines(), ARGB.colorFromFloat(0.9F, 0.25F, 1.0F, 0.55F), lineWidth, true);
         pose.popPose();
-
-        buffers.endBatch(RenderTypes.lines());
     }
 }

@@ -9,6 +9,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.phys.Vec3;
 
 public class DominoModFabricClient implements ClientModInitializer {
@@ -23,19 +24,20 @@ public class DominoModFabricClient implements ClientModInitializer {
         // We draw our own oriented outline, so suppress the axis-aligned vanilla box (false = cancel).
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> !DominoTargeting.active());
 
-        // 1.21.11's render pipeline split the contexts: matrices() is the camera-relative pose on the draw
-        // context, but the camera/partial tick moved to the extraction context - so pull them from Minecraft.
-        // END_MAIN is the phase the API recommends for custom world draws (avoids being overdrawn/cleared).
-        LevelRenderEvents.END_MAIN.register(context -> {
+        // 26.2 removed immediate-mode line rendering (MultiBufferSource/ShapeRenderer); custom world
+        // geometry is now submitted to the SubmitNodeCollector that COLLECT_SUBMITS exposes (END_MAIN only
+        // gives a PoseStack, no collector). The collector honours the camera-relative PoseStack.
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
             PoseStack pose = context.poseStack();
-            if (pose == null) {
+            SubmitNodeCollector collector = context.submitNodeCollector();
+            if (pose == null || collector == null) {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
-            Vec3 cameraPos = mc.gameRenderer.getMainCamera().position();
+            Vec3 cameraPos = context.levelState().cameraRenderState.pos;
             float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-            DominoPlacementPreview.render(pose, cameraPos);
-            DominoTargeting.renderOutline(pose, cameraPos, partialTick);
+            DominoPlacementPreview.render(pose, collector, cameraPos);
+            DominoTargeting.renderOutline(pose, collector, cameraPos, partialTick);
         });
     }
 }

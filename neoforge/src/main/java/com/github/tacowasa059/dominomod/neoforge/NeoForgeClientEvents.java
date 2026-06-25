@@ -11,6 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 
 /** Client-only NeoForge game-bus events (mirrors the Forge module). */
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
@@ -29,12 +30,15 @@ public final class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void onAfterTranslucent(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+    public static void onSubmitCustomGeometry(SubmitCustomGeometryEvent event) {
+        // 26.2 removed immediate-mode rendering (MultiBufferSource/ShapeRenderer); custom world geometry is
+        // submitted to the SubmitNodeCollector this event provides (RenderLevelStageEvent redirects here for
+        // submits). Its PoseStack is identity/camera-relative, like the old stage pose.
         Minecraft mc = Minecraft.getInstance();
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        Vec3 cameraPos = mc.gameRenderer.getMainCamera().position();
-        DominoPlacementPreview.render(event.getPoseStack(), cameraPos);
-        DominoTargeting.renderOutline(event.getPoseStack(), cameraPos, partialTick);
+        Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
+        DominoPlacementPreview.render(event.getPoseStack(), event.getSubmitNodeCollector(), cameraPos);
+        DominoTargeting.renderOutline(event.getPoseStack(), event.getSubmitNodeCollector(), cameraPos, partialTick);
     }
 
     @SubscribeEvent

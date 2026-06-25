@@ -3,11 +3,9 @@ package com.github.tacowasa059.dominomod.client;
 import com.github.tacowasa059.dominomod.block.DominoBlock;
 import com.github.tacowasa059.dominomod.block.DominoBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShapeRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -97,8 +95,8 @@ public final class DominoTargeting {
     }
 
     /** Draws a wireframe matching the rendered body of the currently picked domino. */
-    public static void renderOutline(PoseStack pose, Vec3 cameraPos, float partialTick) {
-        if (active == null || pose == null || cameraPos == null) {
+    public static void renderOutline(PoseStack pose, SubmitNodeCollector collector, Vec3 cameraPos, float partialTick) {
+        if (active == null || pose == null || collector == null || cameraPos == null) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -114,8 +112,6 @@ public final class DominoTargeting {
         float yaw = 180.0F - state.getValue(DominoBlock.ROTATION) * 22.5F;
         float lean = DominoGeometry.leanDegrees(state, domino, partialTick);
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = buffers.getBuffer(RenderTypes.lines());
         float lineWidth = mc.getWindow().getAppropriateLineWidth();
 
         pose.pushPose();
@@ -131,12 +127,10 @@ public final class DominoTargeting {
         // Bright, slightly inflated box so the highlight reads clearly against any domino colour
         // and sits just outside the model instead of z-fighting its edges.
         double e = 0.02;
-        ShapeRenderer.renderShape(pose, lines,
+        collector.submitShapeOutline(pose,
                 Shapes.box(2.0 / 16.0 - e, 0.0 - e, 6.0 / 16.0 - e,
                         14.0 / 16.0 + e, 24.0 / 16.0 + e, 10.0 / 16.0 + e),
-                0.0, 0.0, 0.0, ARGB.colorFromFloat(0.95F, 1.0F, 0.85F, 0.05F), lineWidth);
+                RenderTypes.lines(), ARGB.colorFromFloat(0.95F, 1.0F, 0.85F, 0.05F), lineWidth, true);
         pose.popPose();
-
-        buffers.endBatch(RenderTypes.lines());
     }
 }

@@ -5,7 +5,6 @@ import com.github.tacowasa059.dominomod.block.DominoBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -14,6 +13,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -67,8 +67,8 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity, Do
         BlockPos pos = domino.getBlockPos();
         state.model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockState);
         state.renderType = state.model.hasMaterialFlag(FLAG_TRANSLUCENT)
-                ? Sheets.translucentBlockSheet()
-                : Sheets.cutoutBlockSheet();
+                ? RenderTypes.translucentMovingBlock()
+                : RenderTypes.cutoutMovingBlock();
         state.modelSeed = blockState.getSeed(pos);
         // state.breakProgress (the CrumblingOverlay) was set by the super call above.
     }
@@ -99,9 +99,9 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity, Do
         }
 
         // Block-breaking crack overlay, aligned to the leaning body. Vanilla skips INVISIBLE blocks,
-        // so we emit it ourselves; submitBreakingBlockModel re-collects parts from the seed internally.
+        // so we emit it ourselves, reusing the parts we already collected for the body.
         if (state.breakProgress != null) {
-            collector.submitBreakingBlockModel(pose, state.model, state.modelSeed, state.breakProgress.progress());
+            collector.submitBreakingBlockModel(pose, parts, state.breakProgress.progress());
         }
         pose.popPose();
     }
