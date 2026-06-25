@@ -1,0 +1,3 @@
+accessWidener	v2	official
+# Make CreativeModeTab.Output accessible so the common displayItems(...) lambda can populate our tab.
+accessible	class	net/minecraft/world/item/CreativeModeTab$Output

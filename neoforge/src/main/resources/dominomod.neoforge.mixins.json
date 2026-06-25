@@ -4,8 +4,7 @@
   "package": "com.github.tacowasa059.dominomod.neoforge.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "BlockRenderDispatcherMixin",
-    "GameRendererMixin"
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -14,6 +14,7 @@
     "license": "${license}",
     "icon": "assets/dominomod/icon.png",
     "environment": "*",
+    "accessWidener": "dominomod.accesswidener",
     "entrypoints": {
         "main": [
             "com.github.tacowasa059.dominomod.fabric.DominoModFabric"
@@ -27,9 +28,9 @@
     ],
     "depends": {
         "fabricloader": ">=0.14",
-        "fabric": "*",
+        "fabric-api": "*",
         "minecraft": "${minecraft_version}",
-        "java": ">=17"
+        "java": ">=25"
     }
 }
   
