@@ -4,6 +4,7 @@
   "package": "com.github.tacowasa059.dominomod.fabric.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "BlockRenderDispatcherMixin",
     "GameRendererMixin"
   ],
   "injectors": {
