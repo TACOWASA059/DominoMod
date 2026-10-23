@@ -81,11 +81,11 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity, Do
         pose.pushPose();
         // Yaw about the block centre so the domino faces its placement direction.
         pose.translate(0.5, 0.0, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        pose.rotateDegrees(Axis.YP, state.yaw);
         // Tilt about the front bottom edge so it topples forward (towards model-local north / -Z).
         float hinge = DominoGeometry.HINGE_Z - 0.5F;
         pose.translate(0.0, 0.0, hinge);
-        pose.mulPose(Axis.XN.rotationDegrees(state.lean));
+        pose.rotateDegrees(Axis.XN, state.lean);
         pose.translate(0.0, 0.0, -hinge);
         pose.translate(-0.5, 0.0, -0.5);
 
@@ -101,7 +101,7 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity, Do
         // Block-breaking crack overlay, aligned to the leaning body. Vanilla skips INVISIBLE blocks,
         // so we emit it ourselves, reusing the parts we already collected for the body.
         if (state.breakProgress != null) {
-            collector.submitBreakingBlockModel(pose, parts, state.breakProgress.progress());
+            collector.submitBreakingBlockModel(pose, parts, state.breakProgress.progress(), true);
         }
         pose.popPose();
     }

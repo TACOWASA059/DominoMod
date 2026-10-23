@@ -69,7 +69,7 @@ public final class DominoPlacementPreview {
         pose.pushPose();
         pose.translate(pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z);
         pose.translate(0.5, 0.0, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.rotateDegrees(Axis.YP, yaw);
         pose.translate(-0.5, 0.0, -0.5);
         // The standing domino silhouette (same box the model uses).
         collector.submitShapeOutline(pose,

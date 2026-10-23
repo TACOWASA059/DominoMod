@@ -118,10 +118,10 @@ public final class DominoTargeting {
         pose.translate(active.getX() - cameraPos.x, active.getY() - cameraPos.y, active.getZ() - cameraPos.z);
         // Same transform the renderer uses, so the box hugs the model.
         pose.translate(0.5, 0.0, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.rotateDegrees(Axis.YP, yaw);
         float hinge = DominoGeometry.HINGE_Z - 0.5F;
         pose.translate(0.0, 0.0, hinge);
-        pose.mulPose(Axis.XN.rotationDegrees(lean));
+        pose.rotateDegrees(Axis.XN, lean);
         pose.translate(0.0, 0.0, -hinge);
         pose.translate(-0.5, 0.0, -0.5);
         // Bright, slightly inflated box so the highlight reads clearly against any domino colour
