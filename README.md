@@ -38,4 +38,5 @@ Place colored dominoes and watch them topple in a chain reaction.
 - **Place** — hold a domino and right-click a surface. It faces your view direction; a wireframe shows where it lands.
 - **Topple** — walk into a standing domino to knock it over and start the chain.
 - **Stand up** — right-click a fallen domino. Start from the first one that fell: a domino that another is leaning on can't be raised until the one resting on it is.
+- **Losing support** — break the domino another one is leaning on and the leaning one drops flat.
 - **Break** — left-click to mine a domino (standing or fallen).
