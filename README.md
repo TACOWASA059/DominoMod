@@ -29,7 +29,9 @@ Place colored dominoes and watch them topple in a chain reaction.
 
 ## Getting dominoes
 
-- There are no crafting recipes. Take them from the **domino MOD** creative tab or use `/give`.
+- **Crafting table** — 3 stone in a vertical line make 6 white dominoes.
+- **Stonecutter** — turns any domino into any of the 148 colors, one for one.
+- Creative mode: the **domino MOD** tab.
 
 ## Controls
 
