@@ -48,6 +48,12 @@ public class DominoBlockEntity extends BlockEntity {
         markUpdated();
     }
 
+    /** Drops a leaning domino all the way to the ground (its support is gone). */
+    public void layFlat() {
+        this.restsOnNeighbor = false;
+        markUpdated();
+    }
+
     public boolean isFalling() {
         return fallStartTime != Long.MIN_VALUE;
     }
