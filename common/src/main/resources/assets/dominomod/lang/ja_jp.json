@@ -150,7 +150,7 @@
   "block.dominomod.yellow_domino": "黄色のドミノ",
   "block.dominomod.yellowgreen_domino": "黄緑色のドミノ",
   "itemGroup.dominomod": "ドミノMOD",
-  "item.dominomod.domino.tooltip.left": "左クリック: ドミノを倒す",
+  "item.dominomod.domino.tooltip.left": "左クリック: ドミノを壊す",
   "item.dominomod.domino.tooltip.right": "右クリック: 倒れたドミノを起こす",
-  "item.dominomod.domino.tooltip.walk": "歩いてぶつかっても倒れる"
+  "item.dominomod.domino.tooltip.walk": "歩いてぶつかると倒れる"
 }
