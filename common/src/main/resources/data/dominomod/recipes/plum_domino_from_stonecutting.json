@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "dominomod:dominoes"
+  },
+  "result": "dominomod:plum_domino",
+  "count": 1
+}
