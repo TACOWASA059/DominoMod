@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -134,7 +133,7 @@ public class DominoBlock extends Block implements EntityBlock {
             if (level.getBlockEntity(pos) instanceof DominoBlockEntity domino) {
                 domino.reset();
             }
-            level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7F, 1.2F);
+            level.playSound(null, pos, SoundEvents.WOOD.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.7F, 1.2F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -197,11 +196,30 @@ public class DominoBlock extends Block implements EntityBlock {
             fallDown(level, pos, state);
             return;
         }
+        if (!state.getValue(FALLEN) || !(level.getBlockEntity(pos) instanceof DominoBlockEntity domino)) {
+            return;
+        }
+        // The domino it was leaning on has been broken or moved: nothing holds it up any more.
+        if (domino.restsOnNeighbor() && !hasDominoAhead(level, pos, state.getValue(ROTATION))) {
+            domino.layFlat();
+        }
         // Only propagate within a short window after this domino fell, so that unrelated neighbour
         // updates (e.g. placing a new domino next to a fallen one) do not trigger a topple.
-        if (state.getValue(FALLEN) && level.getBlockEntity(pos) instanceof DominoBlockEntity domino
-                && domino.isFalling() && level.getGameTime() - domino.getFallStartTime() <= FALL_DELAY + 2L) {
+        if (domino.isFalling() && level.getGameTime() - domino.getFallStartTime() <= FALL_DELAY + 2L) {
             propagate(state, level, pos);
+        }
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        // A supporter can be a diagonal neighbour, which gets no shape update, so wake all eight.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos next = pos.offset(dx, 0, dz);
+                if ((dx != 0 || dz != 0) && level.getBlockState(next).getBlock() instanceof DominoBlock domino) {
+                    level.scheduleTick(next, domino, FALL_DELAY);
+                }
+            }
         }
     }
 
@@ -258,7 +276,7 @@ public class DominoBlock extends Block implements EntityBlock {
             level.scheduleTick(below, this, 1);
         } else {
             // Landed on something solid.
-            level.playSound(null, below, SoundEvents.WOOD_FALL, SoundSource.BLOCKS, 0.6F, 0.8F);
+            level.playSound(null, below, SoundEvents.WOOD.fallSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, 0.8F);
         }
     }
 

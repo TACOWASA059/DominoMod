@@ -2,7 +2,7 @@ package com.github.tacowasa059.dominomod.block;
 
 import com.github.tacowasa059.dominomod.registry.ModContent;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -50,6 +50,12 @@ public class DominoBlockEntity extends BlockEntity {
         markUpdated();
     }
 
+    /** Drops a leaning domino all the way to the ground (its support is gone). */
+    public void layFlat() {
+        this.restsOnNeighbor = false;
+        markUpdated();
+    }
+
     public boolean isFalling() {
         return fallStartTime != Long.MIN_VALUE;
     }
@@ -85,7 +91,7 @@ public class DominoBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
 

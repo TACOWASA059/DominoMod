@@ -46,7 +46,7 @@ public final class DominoGeometry {
         if (domino != null && domino.isFalling() && domino.getLevel() != null) {
             long now = domino.getLevel().getGameTime();
             float t = (now - domino.getFallStartTime() + partialTick) / FALL_DURATION_TICKS;
-            progress = easeOut(Mth.clamp(t, 0.0F, 1.0F));
+            progress = easeOut(Math.clamp(t, 0.0F, 1.0F));
         }
         return progress * target;
     }

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#dominomod:dominoes",
+  "result": {
+    "count": 1,
+    "id": "dominomod:red_domino"
+  }
+}

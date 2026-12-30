@@ -12,7 +12,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -26,6 +26,9 @@ import java.util.function.Supplier;
 public final class ModRegistry {
 
     public static final String ICON_ID = "red_domino";
+
+    /** Id of the shared block entity type; its client renderer is registered under the same id. */
+    public static final String BLOCK_ENTITY_ID = "domino";
 
     private ModRegistry() {
     }
@@ -44,7 +47,7 @@ public final class ModRegistry {
                             new Item.Properties().useBlockDescriptionPrefix().setId(itemKey))));
         }
 
-        ModContent.DOMINO_BLOCK_ENTITY = helper.registerBlockEntity("domino",
+        ModContent.DOMINO_BLOCK_ENTITY = helper.registerBlockEntity(BLOCK_ENTITY_ID,
                 () -> ModContent.BLOCKS.values().stream().map(Supplier::get).toArray(Block[]::new));
 
         ModContent.TAB = helper.registerCreativeTab("domino_mod", () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
@@ -68,7 +71,7 @@ public final class ModRegistry {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.COLOR_GRAY)
                 .strength(1.0F)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .noOcclusion();
     }
 }
