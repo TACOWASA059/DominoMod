@@ -150,7 +150,7 @@
   "block.dominomod.yellow_domino": "yellow color domino",
   "block.dominomod.yellowgreen_domino": "yellowgreen color domino",
   "itemGroup.dominomod": "domino MOD",
-  "item.dominomod.domino.tooltip.left": "Left-click: knock it over",
+  "item.dominomod.domino.tooltip.left": "Left-click: break it",
   "item.dominomod.domino.tooltip.right": "Right-click: stand a fallen domino back up",
-  "item.dominomod.domino.tooltip.walk": "Walking into it also topples it"
+  "item.dominomod.domino.tooltip.walk": "Walk into it to knock it over"
 }
