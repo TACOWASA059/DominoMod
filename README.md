@@ -1,8 +1,23 @@
+<!-- modrinth_exclude.start -->
+[日本語](README.ja.md)
+
+<!-- modrinth_exclude.end -->
 # DominoMod
 
 Place colored dominoes and watch them topple in a chain reaction.
 
 ![image](figure/image.png)
+
+## Supported versions
+
+| Minecraft | Loaders |
+|---|---|
+| 1.20.1 | Fabric, Forge |
+| 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.11 | Fabric, Forge, NeoForge |
+| 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | Fabric, NeoForge |
+
+- Fabric requires [Fabric API](https://modrinth.com/mod/fabric-api).
+
 ## Features
 
 - **148 colors** — one domino block for every CSS color name.
@@ -11,11 +26,14 @@ Place colored dominoes and watch them topple in a chain reaction.
 - **Smooth toppling animation** — each domino tilts as it falls and leans against the next one.
 - **Stand them back up** — raise a fallen line one domino at a time.
 - **Gravity** — a domino with no support falls straight down.
-- **Multi-loader** — runs on both Forge and Fabric.
+
+## Getting dominoes
+
+- There are no crafting recipes. Take them from the **domino MOD** creative tab or use `/give`.
 
 ## Controls
 
 - **Place** — hold a domino and right-click a surface. It faces your view direction; a wireframe shows where it lands.
 - **Topple** — walk into a standing domino to knock it over and start the chain.
-- **Stand up** — right-click a fallen domino. Raise from the back of the line: a domino that another is leaning on can't be raised until the one resting on it is.
+- **Stand up** — right-click a fallen domino. Start from the first one that fell: a domino that another is leaning on can't be raised until the one resting on it is.
 - **Break** — left-click to mine a domino (standing or fallen).
