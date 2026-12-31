@@ -32,7 +32,13 @@ Place colored dominoes and watch them topple in a chain reaction.
 ## Getting dominoes
 
 - **Crafting table** — 3 stone in a vertical line make 6 white dominoes.
+
+  <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/recipe-crafting.png" alt="Crafting recipe: 3 stone in a column make 6 white dominoes" width="420">
+
 - **Stonecutter** — turns any domino into any of the 148 colors, one for one.
+
+  <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/recipe-stonecutter.png" alt="Stonecutter: pick any domino color" width="420">
+
 - Creative mode: the **domino MOD** tab.
 
 <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/all-148-colors.png" alt="All 148 domino colors" width="640">
