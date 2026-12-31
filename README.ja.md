@@ -4,7 +4,7 @@
 
 色付きのドミノを並べて、連鎖して倒れる様子を楽しむ MOD です。
 
-![image](figure/image.png)
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/rainbow-wave.gif" alt="虹色の 7 列のドミノが倒れる様子" width="640">
 
 ## 対応バージョン
 
@@ -25,11 +25,15 @@
 - **起こし直せる** — 倒れた列を 1 つずつ起こせます。
 - **重力** — 支えがなくなると真下に落ちます。
 
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/curve.gif" alt="曲がった列が倒れる様子" width="640">
+
 ## 入手方法
 
 - **作業台** — 石を縦に 3 個並べると、白のドミノが 6 個できます。
 - **石切台** — どの色のドミノからでも、148 色の好きな色に 1 個ずつ変えられます。
 - クリエイティブでは **ドミノMOD** タブから入手できます。
+
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/all-148-colors.png" alt="全 148 色のドミノ" width="640">
 
 ## 操作
 
@@ -38,3 +42,5 @@
 - **起こす** — 倒れたドミノを右クリックします。最初に倒れたものから順に起こします。別のドミノがもたれているものは、上のドミノを起こすまで起こせません。
 - **支えがなくなる** — もたれられているドミノを壊すと、もたれていたドミノは平らに倒れます。
 - **壊す** — 左クリックで掘ります(立っていても倒れていても壊せます)。
+
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/first-person-preview.png" alt="一人称での設置プレビュー" width="640">
