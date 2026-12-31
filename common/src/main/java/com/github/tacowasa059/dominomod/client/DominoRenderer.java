@@ -54,7 +54,8 @@ public class DominoRenderer implements BlockEntityRenderer<DominoBlockEntity, Do
         state.yaw = 180.0F - blockState.getValue(DominoBlock.ROTATION) * 22.5F;
         state.lean = DominoGeometry.leanDegrees(blockState, domino, partialTick);
         state.model = this.blockRenderer.getBlockModel(blockState);
-        state.renderType = ItemBlockRenderTypes.getRenderType(blockState);
+        // The moving-block layer: the entity layer adds its own shading and looks darker than a block.
+        state.renderType = ItemBlockRenderTypes.getMovingBlockRenderType(blockState);
     }
 
     @Override
