@@ -6,7 +6,7 @@
 
 Place colored dominoes and watch them topple in a chain reaction.
 
-![image](figure/image.png)
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/rainbow-wave.gif" alt="Seven rainbow lines of dominoes toppling" width="640">
 
 ## Supported versions
 
@@ -27,11 +27,15 @@ Place colored dominoes and watch them topple in a chain reaction.
 - **Stand them back up** — raise a fallen line one domino at a time.
 - **Gravity** — a domino with no support falls straight down.
 
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/curve.gif" alt="A curved line toppling" width="640">
+
 ## Getting dominoes
 
 - **Crafting table** — 3 stone in a vertical line make 6 white dominoes.
 - **Stonecutter** — turns any domino into any of the 148 colors, one for one.
 - Creative mode: the **domino MOD** tab.
+
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/all-148-colors.png" alt="All 148 domino colors" width="640">
 
 ## Controls
 
@@ -40,3 +44,5 @@ Place colored dominoes and watch them topple in a chain reaction.
 - **Stand up** — right-click a fallen domino. Start from the first one that fell: a domino that another is leaning on can't be raised until the one resting on it is.
 - **Losing support** — break the domino another one is leaning on and the leaning one drops flat.
 - **Break** — left-click to mine a domino (standing or fallen).
+
+<img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/first-person-preview.png" alt="Placement preview in first person" width="640">
