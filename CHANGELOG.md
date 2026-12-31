@@ -4,3 +4,4 @@
 - Fix the item tooltip, which said left-click knocks a domino over (it breaks it).
 - Unify the Japanese block names.
 - Fix a leaning domino staying tilted in the air after the domino it rested on was broken; it now drops flat.
+- Fix dominoes being shaded darker than other blocks.
