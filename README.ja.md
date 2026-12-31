@@ -30,7 +30,13 @@
 ## 入手方法
 
 - **作業台** — 石を縦に 3 個並べると、白のドミノが 6 個できます。
+
+  <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/recipe-crafting.png" alt="作業台のレシピ: 石を縦に3個で白のドミノ6個" width="420">
+
 - **石切台** — どの色のドミノからでも、148 色の好きな色に 1 個ずつ変えられます。
+
+  <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/recipe-stonecutter.png" alt="石切台: 好きな色のドミノを選ぶ" width="420">
+
 - クリエイティブでは **ドミノMOD** タブから入手できます。
 
 <img src="https://raw.githubusercontent.com/TACOWASA059/DominoMod/master/figure/all-148-colors.png" alt="全 148 色のドミノ" width="640">
